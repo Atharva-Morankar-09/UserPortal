@@ -1,0 +1,48 @@
+services:
+  userportaldb:
+    image: mysql:8
+    container_name: userportaldb
+    environment:
+      MYSQL_ROOT_PASSWORD: userPortal
+      MYSQL_DATABASE: user_portal
+    volumes:
+      - db-data:/var/lib/mysql
+    ports:
+      - "3307:3306"
+
+  userportalbackend:
+    image: userportalbackend
+    container_name: userportalbackend
+    build:
+      context: ./Backend/portal
+      dockerfile: Dockerfile
+    depends_on:
+      - userportaldb
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://userportaldb:3306/user_portal
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: userPortal
+    ports:
+      - "8080:8080"
+    restart: on-failure
+
+  userportalfrontend:
+    image: userportalfrontend
+    container_name: userportalfrontend
+    build:
+      context: ./Frontend/user_portal
+      dockerfile: Dockerfile
+    volumes:
+      - ./Frontend/user_portal:/app
+      - /app/node_modules
+    environment:
+      REACT_APP_BACKEND_URL: http://localhost:8080
+    ports:
+      - "3000:3000"
+    depends_on:
+      - userportalbackend
+    stdin_open: true
+    tty: true
+
+volumes:
+  db-data:

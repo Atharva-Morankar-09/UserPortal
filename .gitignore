@@ -1,0 +1,49 @@
+# =========================
+# Backend (Spring Boot)
+# =========================
+# Build output
+Backend/portal/target/
+# IntelliJ IDEA project files
+Backend/portal/*.iml
+# Logs
+*.log
+# Eclipse files
+.settings/
+*.classpath
+*.project
+
+# =========================
+# Frontend (React)
+# =========================
+# Node modules
+Frontend/user_portal/node_modules/
+# Build output
+Frontend/user_portal/build/
+# Env files
+Frontend/user_portal/.env
+
+# =========================
+# Docker
+# =========================
+# Docker temporary files
+docker-compose.override.yml
+*.env
+*.tmp
+
+# =========================
+# OS files
+# =========================
+# macOS
+.DS_Store
+# Windows
+Thumbs.db
+# Linux
+*~
+
+# =========================
+# IDE / Editor
+# =========================
+# VS Code
+.vscode/
+# JetBrains IDEs
+.idea/

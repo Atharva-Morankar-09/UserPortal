@@ -1,0 +1,42 @@
+
+.findUser{
+    margin: 50px auto;
+    width: 25%;
+    background-color: white;
+    padding: 40px;
+    border-radius: 50px;
+    box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.065);
+}
+
+.findUser h3{
+    text-align: center;
+}
+
+.findUserForm .inputGrp{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.findUserForm .inputGrp label{
+    margin-top: 10px;
+}
+
+.findUserForm .inputGrp input{
+    margin-top: 5px;
+    padding: 10px;
+}
+
+.inputGrp button{
+    margin-top: 15px;
+}
+
+.signup{
+    margin-top: 30px;
+    margin-bottom: 0px;
+    text-align: center;
+}
+
+.signup .btn.btn-outline-success{
+    width: 50%;
+}
